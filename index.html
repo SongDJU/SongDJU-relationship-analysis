@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>송동주 × 전주희 조합 분석</title>
+  <style>
+    :root {
+      --paper: #fbf7ef;
+      --paper-deep: #f1e8da;
+      --ink: #1f2524;
+      --muted: #65706c;
+      --line: rgba(31, 37, 36, 0.14);
+      --coral: #cf6f62;
+      --coral-soft: #f4dad3;
+      --teal: #397d75;
+      --teal-soft: #d9ece7;
+      --gold: #bd8b3f;
+      --sage: #8aa58e;
+      --white: #fffdf8;
+      --shadow: 0 20px 52px rgba(31, 37, 36, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      line-height: 1.68;
+      letter-spacing: 0;
+      word-break: keep-all;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 74vh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background-image:
+        linear-gradient(90deg, rgba(251, 247, 239, 0.94) 0%, rgba(251, 247, 239, 0.78) 42%, rgba(251, 247, 239, 0.18) 72%),
+        url("assets/relationship-flow.png");
+      background-size: cover;
+      background-position: center right;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(251, 247, 239, 0), var(--paper));
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 76px 0 84px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 760;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-top: 18px;
+      font-size: clamp(42px, 8vw, 92px);
+      line-height: 0.98;
+      font-weight: 840;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 640px;
+      margin-top: 24px;
+      color: #3e4744;
+      font-size: clamp(17px, 2.2vw, 22px);
+      line-height: 1.72;
+      font-weight: 480;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 34px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 7px 14px;
+      border: 1px solid rgba(31, 37, 36, 0.16);
+      background: rgba(255, 253, 248, 0.72);
+      color: #2e3633;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 680;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: rgba(251, 247, 239, 0.86);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 10px 0;
+    }
+
+    .nav a {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      color: #38413e;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav a:hover {
+      background: var(--white);
+      box-shadow: 0 6px 18px rgba(31, 37, 36, 0.08);
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    section:nth-of-type(even) {
+      background: #fffaf2;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.7fr);
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 820;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-top: 8px;
+      font-size: clamp(30px, 4.2vw, 54px);
+      line-height: 1.12;
+      font-weight: 820;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.78;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .profile-card,
+    .insight-card,
+    .score-card,
+    .loop-panel,
+    .practice-card,
+    .quote-panel {
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.82);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-card {
+      padding: 26px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .profile-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .profile-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 760;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .profile-card h3 {
+      margin-top: 6px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.18;
+      font-weight: 820;
+    }
+
+    .mark {
+      width: 48px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--white);
+      font-weight: 820;
+      background: var(--coral);
+      flex: 0 0 auto;
+    }
+
+    .profile-card:nth-child(2) .mark {
+      background: var(--teal);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #35403d;
+      background: var(--coral-soft);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .profile-card:nth-child(2) .tag {
+      background: var(--teal-soft);
+    }
+
+    .profile-card p {
+      color: #44504c;
+    }
+
+    .score-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .score-card {
+      padding: 28px;
+    }
+
+    .score-big {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 4px 0 14px;
+    }
+
+    .score-big strong {
+      font-size: clamp(64px, 10vw, 104px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .score-big span {
+      color: var(--muted);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .score-note {
+      color: #48524f;
+      font-size: 16px;
+    }
+
+    .meter-list {
+      display: grid;
+      gap: 16px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.58);
+    }
+
+    .meter {
+      display: grid;
+      gap: 7px;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 14px;
+      color: #34403c;
+      font-weight: 760;
+    }
+
+    .bar {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(31, 37, 36, 0.10);
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: var(--value);
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--coral), var(--gold), var(--teal));
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .insight-card {
+      padding: 22px;
+    }
+
+    .insight-card .num {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 860;
+      letter-spacing: 0.1em;
+    }
+
+    .insight-card h3 {
+      margin-top: 8px;
+      font-size: 20px;
+      line-height: 1.32;
+    }
+
+    .insight-card p {
+      margin-top: 10px;
+      color: #4c5753;
+      font-size: 15px;
+    }
+
+    .contrast {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .loop-panel {
+      padding: 30px;
+      min-height: 100%;
+    }
+
+    .loop-panel.good {
+      border-color: rgba(57, 125, 117, 0.28);
+      background: linear-gradient(180deg, rgba(217, 236, 231, 0.64), rgba(255, 253, 248, 0.88));
+    }
+
+    .loop-panel.bad {
+      border-color: rgba(207, 111, 98, 0.28);
+      background: linear-gradient(180deg, rgba(244, 218, 211, 0.64), rgba(255, 253, 248, 0.88));
+    }
+
+    .loop-panel h3 {
+      font-size: 25px;
+      line-height: 1.24;
+    }
+
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      display: grid;
+      gap: 13px;
+    }
+
+    .step-list li {
+      position: relative;
+      padding-left: 30px;
+      color: #3d4844;
+    }
+
+    .step-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      opacity: 0.55;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .practice-card {
+      padding: 22px;
+      box-shadow: none;
+    }
+
+    .practice-card h3 {
+      font-size: 18px;
+      line-height: 1.34;
+    }
+
+    .practice-card p {
+      margin-top: 9px;
+      color: #4c5753;
+      font-size: 15px;
+    }
+
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .scene {
+      position: relative;
+      padding: 26px;
+      min-height: 320px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 6px;
+      background: linear-gradient(90deg, var(--coral), var(--gold), var(--teal));
+    }
+
+    .scene h3 {
+      font-size: 22px;
+      line-height: 1.26;
+    }
+
+    .scene p {
+      margin-top: 12px;
+      color: #4a5551;
+      font-size: 15px;
+    }
+
+    .dialogue {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .line {
+      padding: 16px 18px;
+      border-left: 4px solid var(--teal);
+      background: rgba(217, 236, 231, 0.48);
+      border-radius: 0 8px 8px 0;
+      color: #33413d;
+      font-weight: 680;
+    }
+
+    .line:nth-child(even) {
+      border-left-color: var(--coral);
+      background: rgba(244, 218, 211, 0.52);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      counter-reset: day;
+    }
+
+    .time-item {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .time-item:last-child {
+      border-bottom: 0;
+    }
+
+    .day {
+      width: 64px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 820;
+    }
+
+    .time-item h3 {
+      font-size: 19px;
+      line-height: 1.34;
+    }
+
+    .time-item p {
+      margin-top: 7px;
+      color: #4c5753;
+    }
+
+    .quote-panel {
+      display: grid;
+      grid-template-columns: 0.72fr 1fr;
+      gap: 34px;
+      align-items: center;
+      padding: 36px;
+      background: #1f2524;
+      color: var(--white);
+      box-shadow: none;
+    }
+
+    .quote-panel h2 {
+      margin: 0;
+      color: var(--white);
+    }
+
+    .quote-panel p {
+      color: rgba(255, 253, 248, 0.82);
+      font-size: 18px;
+    }
+
+    .quote-panel strong {
+      color: #f2c982;
+      font-weight: 820;
+    }
+
+    footer {
+      padding: 34px 0 48px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        min-height: 70vh;
+        background-image:
+          linear-gradient(180deg, rgba(251, 247, 239, 0.95) 0%, rgba(251, 247, 239, 0.84) 44%, rgba(251, 247, 239, 0.20) 100%),
+          url("assets/relationship-flow.png");
+        background-position: center;
+      }
+
+      .section-head,
+      .score-layout,
+      .contrast,
+      .quote-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .overview-grid,
+      .matrix,
+      .practice-grid,
+      .scene-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner,
+      .wrap {
+        width: min(100% - 28px, 680px);
+      }
+
+      section {
+        padding: 58px 0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        line-height: 1.72;
+      }
+
+      .hero-inner {
+        padding: 52px 0 64px;
+      }
+
+      h1 {
+        font-size: clamp(38px, 13vw, 56px);
+      }
+
+      .profile-card,
+      .score-card,
+      .loop-panel,
+      .scene,
+      .quote-panel {
+        padding: 22px;
+      }
+
+      .time-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .day {
+        width: auto;
+        aspect-ratio: auto;
+        border-radius: 999px;
+        padding: 7px 12px;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Two People, One Flow</div>
+      <h1>송동주 × 전주희 조합 분석</h1>
+      <p class="hero-copy">
+        송동주는 부드러운 사랑 안에서도 자기 자리를 지키려 하고, 전주희는 깊은 신뢰와 헌신 안에서 평안을 찾습니다. 이 조합의 핵심은 서로를 붙잡는 힘보다, 서로가 편히 돌아올 수 있는 자리를 만들어 주는 힘입니다.
+      </p>
+      <div class="hero-meta">
+        <span class="pill">사랑과 안정</span>
+        <span class="pill">신뢰와 헌신</span>
+        <span class="pill">자율성과 평안</span>
+        <span class="pill">천천히, 하지만 실제로</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="페이지 이동">
+    <div class="nav-inner">
+      <a href="#overview">한눈에 보기</a>
+      <a href="#chemistry">관계 구조</a>
+      <a href="#tension">충돌 루프</a>
+      <a href="#practice">운영법</a>
+      <a href="#scenes">장면별 분석</a>
+      <a href="#routine">실천 루틴</a>
+      <a href="#message">마지막 말</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="overview">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Overview</div>
+            <h2>둘은 따뜻함의 언어가 비슷하지만, 안정감을 얻는 방식이 다릅니다.</h2>
+          </div>
+          <p class="lead">
+            송동주는 사랑, 안정, 자율성, 부드러움, 적응력을 중심에 둡니다. 전주희는 행복, 애정, 평안, 신뢰, 헌신을 깊게 붙듭니다. 그래서 서로를 이해할 가능성은 높지만, 송동주의 거리두기와 전주희의 확인 욕구가 겹칠 때 관계가 흔들릴 수 있습니다.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="profile-card">
+            <div class="profile-top">
+              <div>
+                <div class="profile-label">송동주</div>
+                <h3>부드럽게 사랑하고 자기 자리로 돌아오는 사람</h3>
+              </div>
+              <div class="mark">송</div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">사랑</span>
+              <span class="tag">안정</span>
+              <span class="tag">자율성</span>
+              <span class="tag">부드러움</span>
+              <span class="tag">적응력</span>
+            </div>
+            <p>
+              이 사람은 관계를 오래 지키고 싶어 하지만 자신을 잃는 방식의 사랑은 원하지 않습니다. 다정하고 섬세하며, 변화 앞에서도 균형을 다시 찾으려는 힘이 있습니다. 다만 상처받기 전에 물러나거나, 완벽히 준비될 때까지 시작을 미루는 패턴을 조심해야 합니다.
+            </p>
+          </article>
+
+          <article class="profile-card">
+            <div class="profile-top">
+              <div>
+                <div class="profile-label">전주희</div>
+                <h3>사람을 깊이 믿고 헌신으로 평안을 찾는 사람</h3>
+              </div>
+              <div class="mark">전</div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">행복</span>
+              <span class="tag">애정</span>
+              <span class="tag">평안</span>
+              <span class="tag">신뢰</span>
+              <span class="tag">헌신</span>
+            </div>
+            <p>
+              이 사람은 관계의 진심과 신뢰를 매우 크게 봅니다. 가볍게 소비되는 관계보다 오래 책임지는 관계에서 살아 있음을 느낍니다. 다만 의리와 헌신이 불안에서 나온 붙잡음이 되지 않도록, 놓아도 되는 것은 놓는 용기가 필요합니다.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="chemistry">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Chemistry</div>
+            <h2>조화도는 높습니다. 관건은 속도와 거리입니다.</h2>
+          </div>
+          <p class="lead">
+            둘 다 사람을 함부로 대하지 않고, 신뢰와 평안이 있는 관계를 원합니다. 그러나 첫 번째 사람은 자율성이 있어야 사랑이 오래가고, 두 번째 사람은 애정이 확인되어야 마음이 놓입니다. 이 차이를 이해하면 관계는 깊어지고, 이해하지 못하면 서로를 오해합니다.
+          </p>
+        </div>
+
+        <div class="score-layout">
+          <article class="score-card">
+            <div class="section-kicker">Total Flow</div>
+            <div class="score-big"><strong>86</strong><span>/100</span></div>
+            <p class="score-note">
+              따뜻함, 신뢰, 장기성은 매우 강합니다. 다만 갈등을 피하려는 마음과 붙잡고 싶은 마음이 동시에 커질 때, 관계의 피로도가 올라갈 수 있습니다.
+            </p>
+          </article>
+
+          <div class="meter-list" aria-label="조합 지표">
+            <div class="meter">
+              <div class="meter-head"><span>정서적 온도</span><span>94</span></div>
+              <div class="bar"><span style="--value: 94%"></span></div>
+            </div>
+            <div class="meter">
+              <div class="meter-head"><span>신뢰 형성</span><span>91</span></div>
+              <div class="bar"><span style="--value: 91%"></span></div>
+            </div>
+            <div class="meter">
+              <div class="meter-head"><span>장기 안정성</span><span>87</span></div>
+              <div class="bar"><span style="--value: 87%"></span></div>
+            </div>
+            <div class="meter">
+              <div class="meter-head"><span>자율성 존중</span><span>78</span></div>
+              <div class="bar"><span style="--value: 78%"></span></div>
+            </div>
+            <div class="meter">
+              <div class="meter-head"><span>갈등 회복력</span><span>73</span></div>
+              <div class="bar"><span style="--value: 73%"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix" style="margin-top: 18px;">
+          <article class="insight-card">
+            <div class="num">01</div>
+            <h3>둘 다 관계의 질을 중요하게 봅니다.</h3>
+            <p>성과나 자극보다 오래 믿을 수 있는 따뜻함을 원합니다. 그래서 초반부터 말의 온도, 약속의 성실함, 작은 배려를 크게 봅니다.</p>
+          </article>
+          <article class="insight-card">
+            <div class="num">02</div>
+            <h3>송동주는 숨 쉴 공간이 있어야 사랑합니다.</h3>
+            <p>송동주에게 자율성은 차가운 거리감이 아니라 관계를 오래 유지하기 위한 산소입니다. 혼자 정리할 시간이 있어야 다시 다정해집니다.</p>
+          </article>
+          <article class="insight-card">
+            <div class="num">03</div>
+            <h3>전주희는 확인된 신뢰 안에서 편안해집니다.</h3>
+            <p>전주희는 말과 행동의 일치를 중요하게 봅니다. 애정이 불확실해지면 마음이 조급해지고, 조급함은 헌신을 집착처럼 보이게 만들 수 있습니다.</p>
+          </article>
+          <article class="insight-card">
+            <div class="num">04</div>
+            <h3>서로의 성장 키워드가 맞물립니다.</h3>
+            <p>송동주에게는 솔직함과 시도가, 전주희에게는 추진력과 놓는 용기가 필요합니다. 둘은 서로에게 작은 용기를 배우게 만드는 조합입니다.</p>
+          </article>
+          <article class="insight-card">
+            <div class="num">05</div>
+            <h3>평화로운 관계를 선호합니다.</h3>
+            <p>강한 자극, 냉소, 조롱, 경쟁 구도와는 잘 맞지 않습니다. 둘 다 부드러운 소통과 예측 가능한 약속에서 마음을 엽니다.</p>
+          </article>
+          <article class="insight-card">
+            <div class="num">06</div>
+            <h3>관계가 깊어질수록 말이 중요해집니다.</h3>
+            <p>서로를 배려하다가 정작 불편함을 늦게 말할 수 있습니다. 이 조합의 핵심 기술은 큰 고백보다 작은 시점의 솔직함입니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tension">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Tension</div>
+            <h2>가장 조심해야 할 것은 “멀어짐과 붙잡음”의 반복입니다.</h2>
+          </div>
+          <p class="lead">
+            관계가 좋을 때는 둘 다 따뜻하고 오래 갑니다. 그러나 불안이 올라오면 전주희는 확인하고 싶어지고, 송동주는 압박을 느껴 물러날 수 있습니다. 이때 누구도 나쁜 의도가 없지만, 서로의 방어 방식이 상대의 불안을 키웁니다.
+          </p>
+        </div>
+
+        <div class="contrast">
+          <article class="loop-panel bad">
+            <h3>흔들리는 루프</h3>
+            <ul class="step-list">
+              <li>전주희가 애정의 온도 변화를 민감하게 느낍니다.</li>
+              <li>전주희는 확인을 원하고, 더 자주 묻거나 더 깊게 붙잡으려 합니다.</li>
+              <li>송동주는 그 마음을 부담이나 재촉으로 받아들이고 잠시 물러납니다.</li>
+              <li>전주희는 거리감을 거절로 해석하고 불안해집니다.</li>
+              <li>송동주는 미안함과 피로를 동시에 느끼며 더 말하기 어려워집니다.</li>
+            </ul>
+          </article>
+
+          <article class="loop-panel good">
+            <h3>건강한 루프</h3>
+            <ul class="step-list">
+              <li>송동주가 사라지기 전에 “정리할 시간이 필요해”라고 먼저 말합니다.</li>
+              <li>전주희는 그 시간을 버림받음으로 해석하지 않고 약속된 기다림으로 받아들입니다.</li>
+              <li>전주희는 필요한 애정 확인을 조심스럽지만 분명히 요청합니다.</li>
+              <li>송동주는 완벽한 답을 못 해도 작은 진심을 표현합니다.</li>
+              <li>둘은 같은 편이라는 감각을 회복하고, 문제보다 관계를 먼저 지킵니다.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Relationship Operating System</div>
+            <h2>이 관계는 감정의 크기보다 운영 방식이 중요합니다.</h2>
+          </div>
+          <p class="lead">
+            둘 다 진심은 깊지만, 진심만으로는 충분하지 않습니다. 서로가 어떤 순간에 불안해지고, 어떤 방식으로 회복되는지 미리 약속해두면 관계가 훨씬 안정됩니다.
+          </p>
+        </div>
+
+        <div class="practice-grid">
+          <article class="practice-card">
+            <h3>1. 거리두기는 시간을 붙여 말하기</h3>
+            <p>“혼자 있고 싶어”보다 “두 시간만 정리하고 저녁에 다시 이야기할게”가 좋습니다. 송동주의 자율성과 전주희의 평안을 동시에 지킵니다.</p>
+          </article>
+          <article class="practice-card">
+            <h3>2. 확인 욕구는 요구가 아니라 부탁으로</h3>
+            <p>“왜 이렇게 식었어?”보다 “요즘 조금 불안해서 네 마음을 한 번 듣고 싶어”가 관계를 덜 방어적으로 만듭니다.</p>
+          </article>
+          <article class="practice-card">
+            <h3>3. 불편함은 작을 때 말하기</h3>
+            <p>둘 다 참다가 늦게 지칠 수 있습니다. 작은 서운함을 작은 문장으로 꺼내는 것이 큰 갈등을 막습니다.</p>
+          </article>
+          <article class="practice-card">
+            <h3>4. 헌신과 희생을 구분하기</h3>
+            <p>관계를 위해 하는 선택인지, 불안해서 자신을 지우는 선택인지 확인해야 합니다. 오래가는 사랑은 둘 다 남아 있어야 합니다.</p>
+          </article>
+        </div>
+
+        <div class="dialogue">
+          <div class="line">송동주가 말하면 좋은 문장: “내가 멀어지려는 게 아니라, 내 마음을 정리하고 다시 잘 말하고 싶어.”</div>
+          <div class="line">전주희가 말하면 좋은 문장: “지금 붙잡으려는 마음이 올라오는데, 사실은 네 마음을 확인하고 싶어서 그래.”</div>
+          <div class="line">둘이 함께 쓰면 좋은 문장: “우리 지금 같은 편으로 이야기하고 있는지 먼저 확인하자.”</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scenes">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Scenes</div>
+            <h2>세 가지 장면에서 보는 두 사람의 실제 조합</h2>
+          </div>
+          <p class="lead">
+            관계는 큰 사건보다 반복되는 장면에서 드러납니다. 혼자 회복하는 방식, 함께 웃는 방식, 책임을 나누는 방식이 맞아야 이 조합은 오래 편안합니다.
+          </p>
+        </div>
+
+        <div class="scene-grid">
+          <article class="scene">
+            <h3>혼자 있을 때</h3>
+            <p>
+              송동주는 혼자 있을 때 마음의 온도를 다시 맞춥니다. 전주희는 혼자 있을 때도 사람과 관계의 의미를 곱씹습니다. 그래서 둘 다 조용한 시간이 필요하지만, 그 목적이 조금 다릅니다. 송동주에게 혼자는 자율성의 회복이고, 전주희에게 혼자는 애정과 신뢰를 정리하는 시간입니다.
+            </p>
+            <p>
+              좋은 방식은 각자의 혼자 시간을 존중하되, 완전한 방치처럼 느껴지지 않도록 작은 연결 신호를 남기는 것입니다.
+            </p>
+          </article>
+
+          <article class="scene">
+            <h3>함께 있을 때</h3>
+            <p>
+              둘은 시끄러운 과시보다 잔잔한 친밀감에서 잘 맞습니다. 깊은 대화, 편안한 산책, 익숙한 공간, 함께 웃는 시간이 관계의 접착제가 됩니다. 둘 다 거친 말과 냉소적인 분위기에 빨리 지치기 때문에, 서로를 함부로 대하지 않는 기준이 중요합니다.
+            </p>
+            <p>
+              다만 전주희가 더 자주 애정 확인을 원하고, 송동주가 더 천천히 표현할 수 있다는 차이를 미리 인정해야 합니다.
+            </p>
+          </article>
+
+          <article class="scene">
+            <h3>책임과 역할 속에서</h3>
+            <p>
+              송동주는 방향이 보이면 적응력 있게 움직이고, 전주희는 신뢰가 있으면 끝까지 책임지려 합니다. 함께 무언가를 해낼 때 꽤 좋은 팀이 될 수 있습니다. 송동주는 분위기를 부드럽게 조율하고, 전주희는 약속과 지속성을 지켜 줍니다.
+            </p>
+            <p>
+              반대로 기준이 흔들리고 책임이 불공평해지면 둘 다 소진됩니다. 역할, 기한, 기대치를 말로 확인하는 습관이 필요합니다.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="routine">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">30 Days</div>
+            <h2>관계를 더 편안하게 만드는 30일 루틴</h2>
+          </div>
+          <p class="lead">
+            이 조합에 필요한 성장은 크고 극적인 변화가 아닙니다. 작은 솔직함, 약속된 기다림, 무리하지 않는 추진력을 반복하는 것이 가장 잘 맞습니다.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="time-item">
+            <div class="day">1주차</div>
+            <div>
+              <h3>서로의 안정 조건을 적어보기</h3>
+              <p>송동주는 “내가 숨 쉴 수 있는 조건”, 전주희는 “내가 신뢰를 느끼는 조건”을 세 가지씩 적습니다. 맞추기보다 이해하는 것이 목표입니다.</p>
+            </div>
+          </div>
+          <div class="time-item">
+            <div class="day">2주차</div>
+            <div>
+              <h3>작은 서운함을 하루 안에 말하기</h3>
+              <p>큰 대화로 만들지 않고 한 문장으로 말합니다. “그때 조금 서운했어”처럼 감정의 규모를 작게 유지하는 연습입니다.</p>
+            </div>
+          </div>
+          <div class="time-item">
+            <div class="day">3주차</div>
+            <div>
+              <h3>함께하는 재미를 의식적으로 만들기</h3>
+              <p>둘 다 관계의 온기와 즐거움이 필요합니다. 무거운 이야기만 하지 말고, 가벼운 산책이나 식사처럼 웃을 수 있는 시간을 정합니다.</p>
+            </div>
+          </div>
+          <div class="time-item">
+            <div class="day">4주차</div>
+            <div>
+              <h3>관계의 규칙을 다시 조정하기</h3>
+              <p>연락, 혼자 있는 시간, 갈등 후 회복 방식, 약속을 어겼을 때의 수습 방식을 함께 정리합니다. 규칙은 통제가 아니라 안심을 위한 언어입니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="message">
+      <div class="wrap">
+        <article class="quote-panel">
+          <div>
+            <div class="section-kicker">Final Reading</div>
+            <h2>이 조합의 결론</h2>
+          </div>
+          <p>
+            두 사람은 서로에게 <strong>따뜻한 집</strong>이 될 수 있는 조합입니다. 다만 집이 오래 안전하려면 문도 있어야 하고, 창도 있어야 합니다. 송동주에게는 나갈 수 있는 숨구멍이 필요하고, 전주희에게는 돌아온다는 확신이 필요합니다. 송동주는 사라지기 전에 말하고, 전주희는 붙잡기 전에 믿는다면, 이 관계는 조용하지만 오래 깊어지는 방향으로 흘러갈 가능성이 큽니다.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    두 사람의 가치 단어와 그림자 단어를 바탕으로 만든 관계 조합 분석 페이지
+  </footer>
+</body>
+</html>
